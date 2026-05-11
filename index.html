@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="FinPilot AI is an AI-powered workflow assistant for Chartered Accountants and accounting firms."
+    />
+    <title>FinPilot AI | AI Copilot for Chartered Accountants</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="m13 6 6 6-6 6" />
+      </symbol>
+      <symbol id="icon-message" viewBox="0 0 24 24">
+        <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
+      </symbol>
+      <symbol id="icon-upload" viewBox="0 0 24 24">
+        <path d="M12 15V3" />
+        <path d="m7 8 5-5 5 5" />
+        <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+      </symbol>
+      <symbol id="icon-scan" viewBox="0 0 24 24">
+        <path d="M7 3H5a2 2 0 0 0-2 2v2" />
+        <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+        <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+        <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+        <path d="M8 12h8" />
+        <path d="M8 8h8" />
+        <path d="M8 16h5" />
+      </symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24">
+        <path d="M3 3v18h18" />
+        <path d="m7 16 4-5 4 3 5-8" />
+      </symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24">
+        <path d="M12 9v4" />
+        <path d="M12 17h.01" />
+        <path d="M10.3 3.8 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z" />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </symbol>
+      <symbol id="icon-repeat" viewBox="0 0 24 24">
+        <path d="m17 2 4 4-4 4" />
+        <path d="M3 11V9a3 3 0 0 1 3-3h15" />
+        <path d="m7 22-4-4 4-4" />
+        <path d="M21 13v2a3 3 0 0 1-3 3H3" />
+      </symbol>
+      <symbol id="icon-file-stack" viewBox="0 0 24 24">
+        <path d="M16 2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6Z" />
+        <path d="M14 2v4h4" />
+        <path d="M4 8v12a2 2 0 0 0 2 2h10" />
+      </symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="icon-brain" viewBox="0 0 24 24">
+        <path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5.2A4 4 0 0 0 8 18h1" />
+        <path d="M15 3a3 3 0 0 1 3 3 3 3 0 0 1 2 5.2A4 4 0 0 1 16 18h-1" />
+        <path d="M9 3v18" />
+        <path d="M15 3v18" />
+        <path d="M9 9H6" />
+        <path d="M15 9h3" />
+        <path d="M9 14H7" />
+        <path d="M15 14h2" />
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+        <path d="m9 12 2 2 4-5" />
+      </symbol>
+      <symbol id="icon-linkedin" viewBox="0 0 24 24">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z" />
+        <rect x="2" y="9" width="4" height="12" />
+        <circle cx="4" cy="4" r="2" />
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <path d="M4 6h16" />
+        <path d="M4 12h16" />
+        <path d="M4 18h16" />
+      </symbol>
+    </svg>
+
+    <header class="site-header" data-header>
+      <nav class="nav-shell container" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="FinPilot AI home">
+          <span class="brand-mark">FP</span>
+          <span class="brand-copy">FinPilot <span>AI</span></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" data-nav-toggle>
+          <span class="sr-only">Open menu</span>
+          <svg class="icon"><use href="#icon-menu" /></svg>
+        </button>
+        <div class="nav-links" id="primary-menu" data-nav-menu>
+          <a href="#problem">Problem</a>
+          <a href="#features">Features</a>
+          <a href="#assistant">Assistant</a>
+          <a href="#dashboard">Dashboard</a>
+          <a class="nav-button" href="#early-access">Early Access</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section-band" aria-labelledby="hero-title">
+        <div class="hero-scene" aria-hidden="true">
+          <div class="scene-grid"></div>
+          <div class="scene-orbit scene-orbit-one"></div>
+          <div class="scene-orbit scene-orbit-two"></div>
+          <div class="hero-dashboard-panel">
+            <div class="mock-toolbar">
+              <span></span><span></span><span></span>
+              <strong>CA Review Workspace</strong>
+            </div>
+            <div class="hero-dashboard-grid">
+              <div class="hero-stat">
+                <span>GST Variance</span>
+                <strong>₹2.8L</strong>
+                <em>12 invoices flagged</em>
+              </div>
+              <div class="hero-stat">
+                <span>Docs Parsed</span>
+                <strong>1,284</strong>
+                <em>97.6% confidence</em>
+              </div>
+              <div class="hero-stat">
+                <span>Review Queue</span>
+                <strong>18</strong>
+                <em>Awaiting CA approval</em>
+              </div>
+              <div class="hero-chart-card">
+                <div class="panel-title">Cashflow Signal</div>
+                <div class="line-chart">
+                  <span style="--h: 38%"></span>
+                  <span style="--h: 64%"></span>
+                  <span style="--h: 48%"></span>
+                  <span style="--h: 78%"></span>
+                  <span style="--h: 54%"></span>
+                  <span style="--h: 88%"></span>
+                  <span style="--h: 72%"></span>
+                </div>
+              </div>
+              <div class="hero-insight-card">
+                <div class="panel-title">AI Insight</div>
+                <p>Vendor ITC mismatch likely caused by amended GSTR-1 filing. Marked for partner review.</p>
+              </div>
+            </div>
+          </div>
+          <div class="finance-float float-one">
+            <span>GST Alert</span>
+            <strong>3B vs 2B mismatch</strong>
+          </div>
+          <div class="finance-float float-two">
+            <span>Query</span>
+            <strong>Expenses above ₹1L</strong>
+          </div>
+          <div class="finance-float float-three">
+            <span>Extraction</span>
+            <strong>86 invoices ready</strong>
+          </div>
+        </div>
+
+        <div class="container hero-content">
+          <p class="eyebrow">AI workflow assistant for Chartered Accountants</p>
+          <h1 id="hero-title">What if Chartered Accountants had a Copilot?</h1>
+          <p class="hero-subtitle">
+            AI-powered workflow assistant for document analysis, GST mismatch detection, financial summaries, and
+            conversational finance queries.
+          </p>
+          <div class="hero-actions" aria-label="Primary actions">
+            <a class="button button-primary" href="#early-access">
+              Join Early Access
+              <svg class="icon"><use href="#icon-arrow" /></svg>
+            </a>
+            <a class="button button-secondary" href="#early-access">
+              Give Feedback
+              <svg class="icon"><use href="#icon-message" /></svg>
+            </a>
+          </div>
+          <div class="trust-row" aria-label="Product trust signals">
+            <span><svg class="mini-icon"><use href="#icon-shield" /></svg> Review-first AI for CA firms</span>
+            <span><svg class="mini-icon"><use href="#icon-brain" /></svg> Human approval built in</span>
+            <span><svg class="mini-icon"><use href="#icon-chart" /></svg> GST and client-workflow focused</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="problem-section section-band" id="problem" aria-labelledby="problem-title">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="section-kicker">Operational pressure</p>
+            <h2 id="problem-title">Accounting Workflows Are Still Too Manual</h2>
+            <p>
+              Month-end work still depends on repeated checks, scattered documents, and manual interpretation across
+              client files, portals, ledgers, and spreadsheets.
+            </p>
+          </div>
+          <div class="problem-grid">
+            <article class="glass-card problem-card reveal">
+              <span class="card-icon"><svg class="icon"><use href="#icon-repeat" /></svg></span>
+              <h3>Repetitive reconciliation</h3>
+              <p>Reduce back-and-forth checks across invoices, books, and bank statements.</p>
+            </article>
+            <article class="glass-card problem-card reveal">
+              <span class="card-icon"><svg class="icon"><use href="#icon-alert" /></svg></span>
+              <h3>GST mismatch checking</h3>
+              <p>Surface suspicious 2B, 3B, e-way bill, and invoice-level differences faster.</p>
+            </article>
+            <article class="glass-card problem-card reveal">
+              <span class="card-icon"><svg class="icon"><use href="#icon-file-stack" /></svg></span>
+              <h3>Document overload</h3>
+              <p>Handle PDFs, spreadsheets, statements, ledgers, and client uploads in one workflow.</p>
+            </article>
+            <article class="glass-card problem-card reveal">
+              <span class="card-icon"><svg class="icon"><use href="#icon-chart" /></svg></span>
+              <h3>Manual financial analysis</h3>
+              <p>Convert raw numbers into variance notes, summaries, and review-ready insights.</p>
+            </article>
+            <article class="glass-card problem-card reveal">
+              <span class="card-icon"><svg class="icon"><use href="#icon-clock" /></svg></span>
+              <h3>Time-consuming workflows</h3>
+              <p>Give senior teams more time for advisory, compliance quality, and client decisions.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="features-section section-band" id="features" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="section-kicker">Firm workflows</p>
+            <h2 id="features-title">Built for Practical CA Firm Workflows</h2>
+            <p>Upload, extract, ask, detect, and summarize without forcing teams into another heavy system.</p>
+          </div>
+          <div class="features-grid">
+            <article class="glass-card feature-card reveal">
+              <span class="card-icon"><svg class="icon"><use href="#icon-upload" /></svg></span>
+              <h3>Smart Document Upload</h3>
+              <p>Bring invoices, bank statements, ledger exports, GST files, and client documents into one AI workspace.</p>
+              <span class="feature-meta">Multi-format intake</span>
+            </article>
+            <article class="glass-card feature-card reveal">
+              <span class="card-icon"><svg class="icon"><use href="#icon-scan" /></svg></span>
+              <h3>AI Data Extraction</h3>
+              <p>Extract vendors, GSTINs, totals, dates, line items, and anomalies with confidence-aware review states.</p>
+              <span class="feature-meta">Review-first AI</span>
+            </article>
+            <article class="glass-card feature-card reveal">
+              <span class="card-icon"><svg class="icon"><use href="#icon-chart" /></svg></span>
+              <h3>Financial Summaries</h3>
+              <p>Generate crisp month summaries, expense patterns, revenue movement, and variance narratives.</p>
+              <span class="feature-meta">Advisory-ready</span>
+            </article>
+            <article class="glass-card feature-card reveal">
+              <span class="card-icon"><svg class="icon"><use href="#icon-alert" /></svg></span>
+              <h3>GST Mismatch Detection</h3>
+              <p>Identify missing invoices, inconsistent tax values, vendor filing gaps, and high-risk mismatches.</p>
+              <span class="feature-meta">Compliance focused</span>
+            </article>
+            <article class="glass-card feature-card reveal feature-card-wide">
+              <span class="card-icon"><svg class="icon"><use href="#icon-search" /></svg></span>
+              <h3>Natural Language Finance Queries</h3>
+              <p>Ask questions like a senior would: by vendor, tax period, amount threshold, ledger head, or client context.</p>
+              <span class="feature-meta">Ask your books</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="chat-section section-band" id="assistant" aria-labelledby="chat-title">
+        <div class="container split-layout">
+          <div class="section-copy reveal">
+            <p class="section-kicker">Review assistant preview</p>
+            <h2 id="chat-title">Ask Finance Questions With CA-Grade Context</h2>
+            <p>
+              FinPilot AI is imagined as a conversational layer over documents, ledgers, GST data, and financial
+              schedules, so teams can investigate faster while keeping review trails and professional judgment intact.
+            </p>
+          </div>
+          <div class="chat-window reveal" aria-label="AI finance assistant chat preview">
+            <div class="chat-topbar">
+              <div class="assistant-mark">AI</div>
+              <div>
+                <strong>FinPilot Assistant</strong>
+                <span>Connected to April workspace</span>
+              </div>
+              <span class="status-pill">Review mode</span>
+            </div>
+            <div class="chat-body">
+              <div class="chat-message user">Show mismatched GST invoices</div>
+              <div class="chat-message ai">
+                Found <strong>12 invoice-level mismatches</strong>. Highest variance is ₹84,200 from Zenith Traders.
+              </div>
+              <div class="chat-message user">Summarize April expenses</div>
+              <div class="chat-message ai">
+                April expenses are up <strong>18.4%</strong>, led by software renewals and logistics reimbursements.
+              </div>
+              <div class="chat-message user">Find transactions above ₹1 lakh</div>
+              <div class="chat-message ai">
+                I found <strong>9 transactions</strong>. 3 need narration cleanup before partner review.
+              </div>
+            </div>
+            <div class="chat-composer">
+              <span>Ask about GST, invoices, ledgers, or financial summaries</span>
+              <button type="button" aria-label="Send sample query">
+                <svg class="icon"><use href="#icon-arrow" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-section section-band" id="dashboard" aria-labelledby="dashboard-title">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="section-kicker">Practice dashboard concept</p>
+            <h2 id="dashboard-title">One Workspace for Documents, Alerts, and AI Insights</h2>
+            <p>A high-signal dashboard concept for finance teams that need visibility, evidence, and action.</p>
+          </div>
+          <div class="product-dashboard reveal" aria-label="FinPilot AI dashboard mockup">
+            <div class="dashboard-topbar">
+              <div>
+                <strong>Client Review Center</strong>
+                <span>April 2026 close review</span>
+              </div>
+              <div class="dashboard-tabs" aria-label="Dashboard tabs">
+                <span class="active">Overview</span>
+                <span>GST</span>
+                <span>Invoices</span>
+                <span>Insights</span>
+              </div>
+            </div>
+            <div class="dashboard-content">
+              <div class="metric-card">
+                <span>Revenue</span>
+                <strong>₹48.6L</strong>
+                <em>+12.8% vs Mar</em>
+              </div>
+              <div class="metric-card">
+                <span>Expenses</span>
+                <strong>₹19.4L</strong>
+                <em>4 unusual vendors</em>
+              </div>
+              <div class="metric-card alert">
+                <span>GST Alerts</span>
+                <strong>12</strong>
+                <em>5 high priority</em>
+              </div>
+              <div class="metric-card">
+                <span>Docs Analyzed</span>
+                <strong>1,284</strong>
+                <em>34 pending review</em>
+              </div>
+              <div class="analytics-panel">
+                <div class="panel-title">Financial Trend</div>
+                <div class="area-chart" aria-hidden="true">
+                  <span style="--h: 34%"></span>
+                  <span style="--h: 58%"></span>
+                  <span style="--h: 46%"></span>
+                  <span style="--h: 72%"></span>
+                  <span style="--h: 62%"></span>
+                  <span style="--h: 86%"></span>
+                  <span style="--h: 78%"></span>
+                  <span style="--h: 94%"></span>
+                </div>
+              </div>
+              <div class="alerts-panel">
+                <div class="panel-title">GST Alerts</div>
+                <div class="alert-row">
+                  <span class="severity high"></span>
+                  <p><strong>Zenith Traders</strong> ITC mismatch ₹84,200</p>
+                </div>
+                <div class="alert-row">
+                  <span class="severity medium"></span>
+                  <p><strong>Nova Logistics</strong> invoice absent in 2B</p>
+                </div>
+                <div class="alert-row">
+                  <span class="severity low"></span>
+                  <p><strong>Arc Systems</strong> tax period variance</p>
+                </div>
+              </div>
+              <div class="invoice-panel">
+                <div class="panel-title">Invoice Analysis</div>
+                <div class="invoice-row">
+                  <span>INV-2048</span>
+                  <strong>98%</strong>
+                  <em>Matched</em>
+                </div>
+                <div class="invoice-row">
+                  <span>INV-2091</span>
+                  <strong>72%</strong>
+                  <em>Review</em>
+                </div>
+                <div class="invoice-row">
+                  <span>INV-2134</span>
+                  <strong>91%</strong>
+                  <em>Matched</em>
+                </div>
+              </div>
+              <div class="insights-panel">
+                <div class="panel-title">AI Insights</div>
+                <p>
+                  Logistics reimbursements increased 31%. Verify vendor classification before filing and prepare a
+                  client review note on recurring software renewals.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vision-section section-band" aria-labelledby="vision-title">
+        <div class="container">
+          <div class="vision-card reveal">
+            <p class="section-kicker">Why we are building this</p>
+            <h2 id="vision-title">
+              We believe AI should help accounting professionals focus on high-value financial decisions instead of
+              repetitive manual work.
+            </h2>
+            <p>
+              FinPilot AI is a demand-validation concept for CA firms that want automation without compromising trust,
+              review trails, or professional control.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="feedback-section section-band" id="early-access" aria-labelledby="feedback-title">
+        <div class="container feedback-container reveal">
+          <div class="feedback-card">
+            <div class="feedback-header">
+              <h2 id="feedback-title">Help Shape the Future of AI-Assisted Accounting</h2>
+              <p class="feedback-subheadline">
+                We’re building an AI Copilot for Chartered Accountants to automate repetitive workflows, simplify financial operations, and reduce manual accounting effort.
+              </p>
+            </div>
+
+            <div class="workflow-preview" aria-label="FinPilot workflow steps">
+              <div class="workflow-step">
+                <div class="step-icon"><svg class="icon"><use href="#icon-upload" /></svg></div>
+                <span>Upload Documents</span>
+              </div>
+              <div class="workflow-connector"></div>
+              <div class="workflow-step">
+                <div class="step-icon"><svg class="icon"><use href="#icon-scan" /></svg></div>
+                <span>AI Extraction</span>
+              </div>
+              <div class="workflow-connector"></div>
+              <div class="workflow-step">
+                <div class="step-icon"><svg class="icon"><use href="#icon-alert" /></svg></div>
+                <span>GST Detection</span>
+              </div>
+              <div class="workflow-connector"></div>
+              <div class="workflow-step">
+                <div class="step-icon"><svg class="icon"><use href="#icon-brain" /></svg></div>
+                <span>Conversational Insights</span>
+              </div>
+            </div>
+
+            <div class="feedback-visual-grid">
+              <div class="chat-preview-card glass-card">
+                <div class="preview-header">
+                  <div class="preview-dots"><span></span><span></span><span></span></div>
+                  <span>AI Copilot Preview</span>
+                </div>
+                <div class="preview-chat-body">
+                  <div class="preview-bubble user">Show mismatched GST invoices from April.</div>
+                  <div class="preview-bubble ai">
+                    <strong>12 invoices detected</strong> with GST inconsistencies. 3 entries require manual review.
+                  </div>
+                </div>
+              </div>
+
+              <div class="badge-stack">
+                <div class="trust-badge-card">
+                  <svg class="mini-icon"><use href="#icon-brain" /></svg>
+                  <span>AI-Powered Workflows</span>
+                </div>
+                <div class="trust-badge-card">
+                  <svg class="mini-icon"><use href="#icon-file-stack" /></svg>
+                  <span>Built for Modern Accounting</span>
+                </div>
+                <div class="trust-badge-card">
+                  <svg class="mini-icon"><use href="#icon-shield" /></svg>
+                  <span>GST Workflow Automation</span>
+                </div>
+                <div class="trust-badge-card">
+                  <svg class="mini-icon"><use href="#icon-chart" /></svg>
+                  <span>Conversational Finance Intelligence</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="feedback-cta-area">
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLScsV2iJgOF8ZiAIb-PwKglX9QIWDu57s9KCS6VrPWSqnXl8XQ/viewform?usp=publish-editor"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="button button-primary feedback-cta"
+              >
+                Give Feedback & Join Early Access
+                <svg class="icon"><use href="#icon-arrow" /></svg>
+              </a>
+              <p class="onboarding-text">
+                Currently onboarding a limited number of pilot Chartered Accountant firms and early testers.
+              </p>
+              <div class="trust-footer">
+                <p class="trust-line">Built with feedback from accounting professionals.</p>
+                <p class="validation-note">Currently in validation phase.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <a class="brand" href="#top" aria-label="FinPilot AI home">
+          <span class="brand-mark">FP</span>
+          <span class="brand-copy">FinPilot <span>AI</span></span>
+        </a>
+        <p>AI-powered accounting workflows with a review-first approach for modern CA firms.</p>
+        <div class="footer-contacts">
+          <div class="footer-contact-item">
+            <strong>Email</strong>
+            <a href="mailto:yellumahantiharshavardhan@gmail.com">yellumahantiharshavardhan@gmail.com</a>
+          </div>
+          <div class="footer-contact-item">
+            <strong>Phone</strong>
+            <a href="tel:7416237272">7416237272</a>
+          </div>
+        </div>
+        <div class="social-links" aria-label="Social links">
+          <a href="#" aria-label="LinkedIn placeholder">
+            <svg class="icon"><use href="#icon-linkedin" /></svg>
+            LinkedIn
+          </a>
+          <a href="#" aria-label="X placeholder">X</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.querySelector("[data-header]");
+      const toggle = document.querySelector("[data-nav-toggle]");
+      const menu = document.querySelector("[data-nav-menu]");
+      const revealItems = document.querySelectorAll(".reveal");
+      const waitlistForm = document.querySelector(".waitlist-form");
+
+      const setHeaderState = () => {
+        header.classList.toggle("is-scrolled", window.scrollY > 8);
+      };
+
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.18 }
+      );
+
+      revealItems.forEach(item => observer.observe(item));
+      setHeaderState();
+      window.addEventListener("scroll", setHeaderState, { passive: true });
+
+      toggle.addEventListener("click", () => {
+        const isOpen = menu.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      menu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          menu.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      if (waitlistForm) {
+        waitlistForm.addEventListener("submit", event => {
+          event.preventDefault();
+          waitlistForm.classList.add("is-submitted");
+          waitlistForm.querySelector("button").innerHTML = "Interest Saved";
+        });
+      }
+    </script>
+  </body>
+</html>
